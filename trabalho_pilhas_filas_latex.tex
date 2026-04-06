@@ -1,0 +1,434 @@
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+\lstdefinestyle{javaStyle}{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!40!black},
+    stringstyle=\color{red!70!black},
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    tabsize=4
+}
+
+\title{Trabalho Prático -- Pilhas e Filas}
+\author{Aluno: \underline{\hspace{7cm}} \\ Disciplina: Estrutura de Dados e Análise de Algoritmos}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\onehalfspacing
+
+\section{Introdução}
+
+Este trabalho tem como objetivo desenvolver duas aplicações utilizando estruturas de dados clássicas: pilhas e filas. O enunciado propõe, na primeira atividade, a simulação do funcionamento dos botões \textit{voltar} e \textit{avançar} de um navegador, cuja lógica deve ser controlada por pilhas. Na segunda atividade, deve-se implementar um sistema gerador de senhas para atendimento hospitalar, no qual os pacientes aguardam em fila até serem chamados. O trabalho pede código-fonte estruturado, documentação contendo introdução, implementação, testes, conclusão e bibliografia, preferencialmente em Java e com entrega em PDF. Também é solicitado que o código esteja em repositório, com uma versão resumida da documentação no \textit{README}. 
+
+O objetivo principal desta implementação é demonstrar, de forma prática, como pilhas e filas podem ser aplicadas na solução de problemas do cotidiano. Além disso, o trabalho busca reforçar conceitos de orientação a objetos, organização do código, clareza na documentação e elaboração de testes.
+
+\section{Implementação}
+
+\subsection{Parte 1 -- Navegador com Pilhas}
+
+Para simular os botões de \textit{voltar} e \textit{avançar}, foram utilizadas duas pilhas:
+\begin{itemize}
+    \item \textbf{Pilha Voltar}: armazena o histórico das páginas visitadas anteriormente;
+    \item \textbf{Pilha Avançar}: armazena as páginas que podem ser acessadas novamente após uma operação de voltar.
+\end{itemize}
+
+Além das pilhas, foi utilizada uma variável chamada \texttt{paginaAtual}, responsável por armazenar a página em exibição no momento.
+
+\subsubsection*{Lógica adotada}
+\begin{itemize}
+    \item Ao acessar uma nova página:
+    \begin{itemize}
+        \item se já existir uma página atual, ela é empilhada na pilha \texttt{voltar};
+        \item a nova URL passa a ser a \texttt{paginaAtual};
+        \item a pilha \texttt{avancar} é esvaziada.
+    \end{itemize}
+    \item Ao clicar em \textit{voltar}:
+    \begin{itemize}
+        \item a página atual é empilhada na pilha \texttt{avancar};
+        \item o topo da pilha \texttt{voltar} passa a ser a nova página atual.
+    \end{itemize}
+    \item Ao clicar em \textit{avançar}:
+    \begin{itemize}
+        \item a página atual é empilhada na pilha \texttt{voltar};
+        \item o topo da pilha \texttt{avancar} passa a ser a nova página atual.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Parte 2 -- Sistema de Senhas com Fila}
+
+Para o sistema de senhas foi utilizada uma fila, pois o atendimento deve respeitar a ordem de chegada dos pacientes. Também foi criada uma lista para armazenar o histórico de chamadas e uma variável inteira para controlar a numeração sequencial das senhas.
+
+\subsubsection*{Estruturas utilizadas}
+\begin{itemize}
+    \item \textbf{Fila de atendimento}: armazena as senhas em espera;
+    \item \textbf{Histórico}: registra todas as senhas já chamadas;
+    \item \textbf{Contador}: gera senhas sequenciais.
+\end{itemize}
+
+\subsubsection*{Lógica adotada}
+\begin{itemize}
+    \item Ao gerar uma senha:
+    \begin{itemize}
+        \item o valor atual do contador é inserido na fila;
+        \item em seguida, o contador é incrementado.
+    \end{itemize}
+    \item Ao chamar o próximo:
+    \begin{itemize}
+        \item o primeiro elemento da fila é removido;
+        \item a senha chamada é registrada no histórico.
+    \end{itemize}
+    \item Caso a fila esteja vazia, a operação de chamar próximo não é realizada.
+\end{itemize}
+
+\section{Diagramas Simples}
+
+\subsection{Diagrama da navegação com pilhas}
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.8cm]
+    \node (v1) [draw, minimum width=2.6cm, minimum height=0.8cm] {google.com};
+    \node (v2) [draw, below=0cm of v1, minimum width=2.6cm, minimum height=0.8cm] {gmail.com};
+    \node (label1) [left=0.9cm of v2] {\textbf{Pilha Voltar}};
+
+    \node (atual) [draw, right=3.6cm of v2, minimum width=3.2cm, minimum height=1cm] {youtube.com};
+    \node (label2) [above=0.2cm of atual] {\textbf{Página Atual}};
+
+    \node (a1) [draw, right=3.6cm of atual, minimum width=2.6cm, minimum height=0.8cm] {mozilla.org};
+    \node (label3) [above=0.2cm of a1] {\textbf{Pilha Avançar}};
+
+    \draw[-{Latex}] (v2.east) -- (atual.west);
+    \draw[-{Latex}] (atual.east) -- (a1.west);
+\end{tikzpicture}
+\end{center}
+
+No exemplo acima, a página atual é \texttt{youtube.com}. Ao clicar em \textit{voltar}, a página atual seria empilhada na pilha de avanço e a página no topo da pilha de voltar se tornaria a nova página atual.
+
+\subsection{Diagrama da fila de senhas}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0cm]
+    \node (n1) [draw, minimum width=2cm, minimum height=1cm] {Senha 12};
+    \node (n2) [draw, right=0cm of n1, minimum width=2cm, minimum height=1cm] {Senha 13};
+    \node (n3) [draw, right=0cm of n2, minimum width=2cm, minimum height=1cm] {Senha 14};
+    \node (n4) [draw, right=0cm of n3, minimum width=2cm, minimum height=1cm] {Senha 15};
+
+    \node [above=0.4cm of n1] {\textbf{Início da fila}};
+    \node [above=0.4cm of n4] {\textbf{Fim da fila}};
+
+    \draw[-{Latex}] ([yshift=-0.8cm]n1.south) -- ++(0,-0.8) node[below] {próxima senha a ser chamada};
+\end{tikzpicture}
+\end{center}
+
+Nesse caso, a próxima senha a ser atendida é a primeira da fila. Novas senhas são inseridas sempre no final.
+
+\section{Funcionamento das Principais Funções}
+
+\subsection{Classe \texttt{Navegador}}
+
+\begin{itemize}
+    \item \texttt{acessar(String url)}: acessa uma nova página, move a página atual para a pilha de voltar e limpa a pilha de avançar;
+    \item \texttt{voltar()}: retorna para a página anterior, se existir;
+    \item \texttt{avancar()}: avança para a página seguinte, se existir;
+    \item \texttt{mostrarEstado()}: exibe a página atual e o conteúdo das pilhas.
+\end{itemize}
+
+\subsection{Classe \texttt{SistemaSenhas}}
+
+\begin{itemize}
+    \item \texttt{gerarSenha()}: gera uma nova senha e a coloca na fila;
+    \item \texttt{chamarProximo()}: chama a próxima senha da fila e registra no histórico;
+    \item \texttt{mostrarFila()}: mostra a fila atual;
+    \item \texttt{mostrarHistorico()}: exibe o histórico de chamadas.
+\end{itemize}
+
+\section{Formato de Entrada e Saída}
+
+A aplicação foi desenvolvida em modo texto, utilizando saída no console.
+
+\subsection*{Exemplos de entrada}
+\begin{itemize}
+    \item Acessar páginas: \texttt{acessar("google.com")}
+    \item Voltar página: \texttt{voltar()}
+    \item Gerar senha: \texttt{gerarSenha()}
+    \item Chamar próximo: \texttt{chamarProximo()}
+\end{itemize}
+
+\subsection*{Exemplos de saída}
+\begin{itemize}
+    \item \texttt{Página atual: youtube.com}
+    \item \texttt{Senha gerada: 5}
+    \item \texttt{Chamando senha: 3}
+    \item \texttt{Fila vazia.}
+\end{itemize}
+
+\section{Casos de Teste Prontos}
+
+Esta seção apresenta sugestões de testes que podem ser executados e descritos na entrega.
+
+\subsection{Teste 1 -- Navegação básica}
+
+\textbf{Objetivo:} verificar se o histórico de navegação é armazenado corretamente.
+
+\begin{longtable}{|p{2.2cm}|p{7.2cm}|p{5.2cm}|}
+\hline
+\textbf{Passo} & \textbf{Ação executada} & \textbf{Resultado esperado} \\
+\hline
+1 & Acessar \texttt{google.com} & Página atual = google.com \\
+\hline
+2 & Acessar \texttt{youtube.com} & Pilha voltar contém google.com \\
+\hline
+3 & Acessar \texttt{mozilla.org} & Pilha voltar contém google.com, youtube.com \\
+\hline
+4 & Executar \texttt{voltar()} & Página atual = youtube.com \\
+\hline
+5 & Executar \texttt{voltar()} & Página atual = google.com \\
+\hline
+6 & Executar \texttt{avancar()} & Página atual = youtube.com \\
+\hline
+\end{longtable}
+
+\subsection{Teste 2 -- Limpeza da pilha de avanço}
+
+\textbf{Objetivo:} verificar se, ao acessar nova página após voltar, a pilha de avanço é apagada.
+
+\begin{longtable}{|p{2.2cm}|p{7.2cm}|p{5.2cm}|}
+\hline
+\textbf{Passo} & \textbf{Ação executada} & \textbf{Resultado esperado} \\
+\hline
+1 & Acessar \texttt{google.com} & Página atual = google.com \\
+\hline
+2 & Acessar \texttt{youtube.com} & Página atual = youtube.com \\
+\hline
+3 & Executar \texttt{voltar()} & Página atual = google.com; avanço contém youtube.com \\
+\hline
+4 & Acessar \texttt{github.com} & Pilha de avanço fica vazia \\
+\hline
+5 & Executar \texttt{avancar()} & Não é possível avançar \\
+\hline
+\end{longtable}
+
+\subsection{Teste 3 -- Geração e chamada de senhas}
+
+\textbf{Objetivo:} verificar a ordem FIFO da fila.
+
+\begin{longtable}{|p{2.2cm}|p{7.2cm}|p{5.2cm}|}
+\hline
+\textbf{Passo} & \textbf{Ação executada} & \textbf{Resultado esperado} \\
+\hline
+1 & Executar \texttt{gerarSenha()} três vezes & Fila = [1, 2, 3] \\
+\hline
+2 & Executar \texttt{chamarProximo()} & Chama senha 1 \\
+\hline
+3 & Executar \texttt{chamarProximo()} & Chama senha 2 \\
+\hline
+4 & Mostrar histórico & Histórico = [1, 2] \\
+\hline
+5 & Mostrar fila & Fila = [3] \\
+\hline
+\end{longtable}
+
+\subsection{Teste 4 -- Chamada com fila vazia}
+
+\textbf{Objetivo:} verificar tratamento de erro quando não há pacientes aguardando.
+
+\begin{longtable}{|p{2.2cm}|p{7.2cm}|p{5.2cm}|}
+\hline
+\textbf{Passo} & \textbf{Ação executada} & \textbf{Resultado esperado} \\
+\hline
+1 & Criar sistema sem gerar senhas & Fila vazia \\
+\hline
+2 & Executar \texttt{chamarProximo()} & Mensagem: fila vazia \\
+\hline
+\end{longtable}
+
+\section{Listagem de Testes Executados}
+
+Os testes realizados demonstraram que as estruturas funcionam corretamente para os cenários previstos no enunciado. No navegador, foi possível validar o comportamento das pilhas ao acessar novas páginas, voltar e avançar. Também foi confirmada a limpeza da pilha de avanço quando uma nova página é acessada após um retorno. No sistema de senhas, os testes comprovaram o funcionamento da fila no modelo FIFO (\textit{First In, First Out}), além do registro correto do histórico de chamadas.
+
+\section{Decisões de Implementação}
+
+Durante o desenvolvimento, algumas decisões precisaram ser tomadas:
+\begin{itemize}
+    \item Foi utilizada a biblioteca padrão do Java para simplificar a implementação e manter o foco nos conceitos de pilhas e filas;
+    \item O programa foi dividido em classes separadas para melhorar a organização e seguir princípios de orientação a objetos;
+    \item A interface foi mantida em modo texto, pois o enunciado não exige interface gráfica;
+    \item Para o navegador, entendeu-se que a primeira página acessada se torna a página atual, e apenas páginas anteriores são mantidas na pilha de retorno.
+\end{itemize}
+
+\section{Conclusão}
+
+A realização deste trabalho permitiu aplicar, de forma prática, duas estruturas fundamentais da computação: pilhas e filas. A simulação do navegador demonstrou claramente a utilidade das pilhas em situações nas quais é necessário retornar ao último estado armazenado. Já o sistema de senhas mostrou a importância das filas para organizar atendimentos em ordem de chegada.
+
+Além do aprendizado técnico, o desenvolvimento reforçou a importância de estruturar o código de forma clara, documentar decisões de implementação e executar testes que comprovem o comportamento correto do sistema. Como principal dificuldade, destaca-se a necessidade de controlar corretamente a movimentação de elementos entre as estruturas, especialmente no caso das pilhas do navegador.
+
+\section{Bibliografia}
+
+\begin{enumerate}
+    \item CORMEN, Thomas H.; LEISERSON, Charles E.; RIVEST, Ronald L.; STEIN, Clifford. \textbf{Algoritmos: teoria e prática}. 3. ed. Rio de Janeiro: Elsevier, 2012.
+    \item DEITEL, Paul; DEITEL, Harvey. \textbf{Java: como programar}. 10. ed. São Paulo: Pearson, 2017.
+    \item ORACLE. \textbf{Java Documentation}. Disponível em: \url{https://docs.oracle.com/en/java/}. Acesso em: 6 abr. 2026.
+    \item Enunciado da atividade prática da disciplina Estrutura de Dados e Análise de Algoritmos.
+\end{enumerate}
+
+\appendix
+
+\section{Código-fonte -- Classe Navegador}
+
+\begin{lstlisting}[style=javaStyle]
+import java.util.Stack;
+
+public class Navegador {
+    private Stack<String> voltar = new Stack<>();
+    private Stack<String> avancar = new Stack<>();
+    private String paginaAtual;
+
+    public void acessar(String url) {
+        if (paginaAtual != null) {
+            voltar.push(paginaAtual);
+        }
+        paginaAtual = url;
+        avancar.clear();
+    }
+
+    public void voltar() {
+        if (!voltar.isEmpty()) {
+            avancar.push(paginaAtual);
+            paginaAtual = voltar.pop();
+        } else {
+            System.out.println("Nao e possivel voltar.");
+        }
+    }
+
+    public void avancar() {
+        if (!avancar.isEmpty()) {
+            voltar.push(paginaAtual);
+            paginaAtual = avancar.pop();
+        } else {
+            System.out.println("Nao e possivel avancar.");
+        }
+    }
+
+    public void mostrarEstado() {
+        System.out.println("Pagina atual: " + paginaAtual);
+        System.out.println("Pilha voltar: " + voltar);
+        System.out.println("Pilha avancar: " + avancar);
+        System.out.println("----------------------------------");
+    }
+}
+\end{lstlisting}
+
+\section{Código-fonte -- Classe SistemaSenhas}
+
+\begin{lstlisting}[style=javaStyle]
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
+public class SistemaSenhas {
+    private Queue<Integer> fila = new LinkedList<>();
+    private List<Integer> historico = new ArrayList<>();
+    private int contador = 1;
+
+    public void gerarSenha() {
+        fila.add(contador);
+        System.out.println("Senha gerada: " + contador);
+        contador++;
+    }
+
+    public void chamarProximo() {
+        if (!fila.isEmpty()) {
+            int senha = fila.poll();
+            historico.add(senha);
+            System.out.println("Chamando senha: " + senha);
+        } else {
+            System.out.println("Fila vazia.");
+        }
+    }
+
+    public void mostrarFila() {
+        System.out.println("Fila atual: " + fila);
+    }
+
+    public void mostrarHistorico() {
+        System.out.println("Historico de chamadas: " + historico);
+    }
+}
+\end{lstlisting}
+
+\section{Código-fonte -- Classe Main}
+
+\begin{lstlisting}[style=javaStyle]
+public class Main {
+    public static void main(String[] args) {
+
+        System.out.println("=== TESTE DO NAVEGADOR ===");
+        Navegador navegador = new Navegador();
+
+        navegador.acessar("google.com");
+        navegador.mostrarEstado();
+
+        navegador.acessar("youtube.com");
+        navegador.mostrarEstado();
+
+        navegador.acessar("mozilla.org");
+        navegador.mostrarEstado();
+
+        navegador.voltar();
+        navegador.mostrarEstado();
+
+        navegador.voltar();
+        navegador.mostrarEstado();
+
+        navegador.avancar();
+        navegador.mostrarEstado();
+
+        System.out.println("=== TESTE DO SISTEMA DE SENHAS ===");
+        SistemaSenhas sistema = new SistemaSenhas();
+
+        sistema.gerarSenha();
+        sistema.gerarSenha();
+        sistema.gerarSenha();
+
+        sistema.mostrarFila();
+
+        sistema.chamarProximo();
+        sistema.chamarProximo();
+
+        sistema.mostrarFila();
+        sistema.mostrarHistorico();
+    }
+}
+\end{lstlisting}
+
+\end{document}

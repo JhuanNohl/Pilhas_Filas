@@ -1,0 +1,39 @@
+CASOS DE TESTE PRONTOS
+
+1) Navegação básica
+- acessar("google.com")
+- acessar("youtube.com")
+- acessar("mozilla.org")
+- voltar()
+- voltar()
+- avancar()
+
+Esperado:
+- Página atual final = youtube.com
+
+2) Limpeza da pilha de avanço
+- acessar("google.com")
+- acessar("youtube.com")
+- voltar()
+- acessar("github.com")
+- avancar()
+
+Esperado:
+- Não é possível avançar.
+
+3) Fila de senhas
+- gerarSenha()
+- gerarSenha()
+- gerarSenha()
+- chamarProximo()
+- chamarProximo()
+
+Esperado:
+- Histórico = [1, 2]
+- Fila = [3]
+
+4) Fila vazia
+- chamarProximo()
+
+Esperado:
+- Fila vazia.
