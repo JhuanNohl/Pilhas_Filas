@@ -119,7 +119,7 @@ O projeto demonstra como estruturas de dados são utilizadas em cenários reais 
 
 ## 👨‍🏫 Autor
 
-Aluno: *[Seu Nome]*
+Aluno: Jhuan Conrado Nohl
 Professor: Fabrício Valadares
 
 ---
